@@ -112,13 +112,13 @@ cd HomeSentinel
 npm start
 ```
 
-Open http://127.0.0.1:8080/ for the overview, or http://127.0.0.1:8080/alluva for one site. No `npm install` is needed.
+Open http://127.0.0.1:8099/ for the overview, or http://127.0.0.1:8099/alluva for one site. No `npm install` is needed.
 
 To try the admin panel:
 
 ```sh
 ADMIN_TOKEN=$(openssl rand -base64 32) npm start
-# open http://127.0.0.1:8080/admin and paste the token
+# open http://127.0.0.1:8099/admin and paste the token
 ```
 
 ## Configuration
@@ -127,9 +127,9 @@ ADMIN_TOKEN=$(openssl rand -base64 32) npm start
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `PORT` | `8080` | Port to listen on |
-| `HOST` | `127.0.0.1` | Bind address. Keep it on localhost behind a tunnel or proxy. |
-| `STATUS_HOST` | `serverdown.ankitgupta.com.np` | Public hostname of the status page. Used to spot the Worker's redirects. |
+| `PORT` | `8099` | Port to listen on |
+| `HOST` | `127.0.0.1` | Bind address. Keep it on localhost behind nginx. |
+| `STATUS_HOST` | `homesentinel.ankitgupta.com.np` | Public hostname of the status page. Used to spot the Worker's redirects. |
 | `CHECK_INTERVAL_MS` | `30000` | How often to probe. The minimum is 10 s; bad values fall back to 30 s. |
 | `ADMIN_TOKEN` | *(empty)* | 24+ characters turns on `/admin`. Leave it empty to turn admin off. |
 | `CONFIG_PATH` | `config/sites.json` | Config file location |
@@ -205,17 +205,26 @@ sudo nano /etc/homesentinel.env          # set ADMIN_TOKEN (openssl rand -base64
 # 3. Service (hardened systemd unit)
 sudo cp /opt/homesentinel/deploy/homesentinel.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now homesentinel
-curl http://127.0.0.1:8080/api/health    # {"ok":true}
+curl http://127.0.0.1:8099/api/health    # {"ok":true}
 ```
 
-**4. Publish it with a Cloudflare Tunnel**, so no ports need to be open on the VM. See [deploy/cloudflared-config.yml](deploy/cloudflared-config.yml):
+**4. nginx and an HTTPS certificate.** Point a proxied Cloudflare `A` record at the VM first (`homesentinel` → VM IP). Then:
 
 ```sh
-cloudflared tunnel login
-cloudflared tunnel create homesentinel
-cloudflared tunnel route dns homesentinel serverdown.ankitgupta.com.np
-sudo cloudflared service install
+# Trust CF-Connecting-IP only from Cloudflare's own IP ranges
+{ for ip in $(curl -s https://www.cloudflare.com/ips-v4) $(curl -s https://www.cloudflare.com/ips-v6); do
+    echo "set_real_ip_from $ip;"; done; echo "real_ip_header CF-Connecting-IP;"; } \
+  | sudo tee /etc/nginx/snippets/cloudflare-realip.conf
+
+sudo cp /opt/homesentinel/deploy/nginx-homesentinel.conf /etc/nginx/sites-available/homesentinel
+sudo ln -s /etc/nginx/sites-available/homesentinel /etc/nginx/sites-enabled/homesentinel
+sudo nginx -t && sudo systemctl reload nginx
+
+# Let's Encrypt certificate; certbot adds HTTPS and the HTTP -> HTTPS redirect, and renews automatically
+sudo certbot --nginx -d homesentinel.ankitgupta.com.np
 ```
+
+Set Cloudflare **SSL/TLS mode** to **Full (strict)** for the domain.
 
 **Updating:**
 
@@ -270,7 +279,7 @@ Example verdict:
 - **Headers:** CSP, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and a restrictive permissions policy.
 - **systemd sandbox:** `ProtectSystem=strict`, `NoNewPrivileges`, and write access only to `config/` and `data/`.
 
-The server trusts `CF-Connecting-IP` for rate limiting. That's safe while it listens on `127.0.0.1` behind the tunnel; don't expose the port directly.
+The server trusts `CF-Connecting-IP` for rate limiting. nginx overwrites that header with the visitor IP it verified against Cloudflare's ranges, so it can't be spoofed by calling the VM directly. Keep the app on `127.0.0.1`.
 
 ## Project layout
 
@@ -297,7 +306,7 @@ HomeSentinel/
 │   ├── cloudflare-worker.js     # the redirect
 │   ├── homesentinel.service     # systemd unit
 │   ├── homesentinel.env.example
-│   └── cloudflared-config.yml
+│   └── nginx-homesentinel.conf   # reverse proxy (certbot adds HTTPS)
 └── tests/                       # node:test, no dependencies
 ```
 

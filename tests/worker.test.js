@@ -25,7 +25,7 @@ test('origin 530 on a page load redirects to the status page with the path', asy
   const res = await worker.fetch(page('https://alluva.ankitgupta.com.np/movie/42?s=1'));
   assert.equal(res.status, 302);
   const loc = new URL(res.headers.get('location'));
-  assert.equal(loc.host, 'serverdown.ankitgupta.com.np');
+  assert.equal(loc.host, 'homesentinel.ankitgupta.com.np');
   assert.equal(loc.pathname, '/alluva');
   assert.equal(loc.searchParams.get('from'), '/movie/42?s=1');
 });
@@ -50,7 +50,7 @@ test('the status checker probe and the status host are never redirected', async 
   origin(530);
   const probe = await worker.fetch(page('https://alluva.ankitgupta.com.np/', { 'x-homesentinel-probe': '1' }));
   assert.equal(probe.status, 530);
-  const self = await worker.fetch(page('https://serverdown.ankitgupta.com.np/alluva'));
+  const self = await worker.fetch(page('https://homesentinel.ankitgupta.com.np/alluva'));
   assert.equal(self.status, 530);
 });
 

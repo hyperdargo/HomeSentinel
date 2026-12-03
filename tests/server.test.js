@@ -6,7 +6,7 @@ import { computeVerdict, announcementsFor } from '../server/verdict.js';
 import { validateConfig, isHttpsUrl } from '../server/config.js';
 import { createAdminAuth } from '../server/http.js';
 
-const HOST = 'serverdown.ankitgupta.com.np';
+const HOST = 'homesentinel.ankitgupta.com.np';
 const sites = [
   { slug: 'alluva', url: 'https://alluva.example/', movedTo: null },
   { slug: 'gyms', url: 'https://gyms.example/', movedTo: null },

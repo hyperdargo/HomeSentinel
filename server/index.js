@@ -9,9 +9,9 @@ import { computeVerdict, announcementsFor } from './verdict.js';
 import { send, sendJson, readJsonBody, loadStatic, createAdminAuth } from './http.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const PORT = Number(process.env.PORT ?? 8080);
+const PORT = Number(process.env.PORT ?? 8099);
 const HOST = process.env.HOST ?? '127.0.0.1';
-const STATUS_HOST = process.env.STATUS_HOST ?? 'serverdown.ankitgupta.com.np';
+const STATUS_HOST = process.env.STATUS_HOST ?? 'homesentinel.ankitgupta.com.np';
 const CONFIG_PATH = process.env.CONFIG_PATH ?? join(ROOT, 'config', 'sites.json');
 const STATE_PATH = process.env.STATE_PATH ?? join(ROOT, 'data', 'state.json');
 const intervalSetting = Number(process.env.CHECK_INTERVAL_MS ?? 30_000);

@@ -6,11 +6,11 @@
 // Behaviour:
 //  • Origin answers normally  -> the response passes through untouched.
 //  • Origin is gone (Cloudflare 52x / 530 / 502-504, or fetch throws):
-//      - a page navigation   -> 302 to https://serverdown.ankitgupta.com.np/<site>?from=<path>
+//      - a page navigation   -> 302 to https://homesentinel.ankitgupta.com.np/<site>?from=<path>
 //      - anything else (API, images, app traffic) -> the original error, so apps fail normally.
 //  • Requests carrying x-homesentinel-probe (the status checker) always get the raw response.
 
-const STATUS_HOST = 'serverdown.ankitgupta.com.np';
+const STATUS_HOST = 'homesentinel.ankitgupta.com.np';
 const DOWN_STATUSES = new Set([502, 503, 504, 520, 521, 522, 523, 524, 525, 526, 530]);
 
 function isPageNavigation(request) {
