@@ -4,6 +4,7 @@
   "private": true,
   "description": "Self-hosted outage watcher for home-server sites: tells website failures apart from infrastructure downtime and shows visitors why and for how long.",
   "repository": "github:hyperdargo/HomeSentinel",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=20"

@@ -5,6 +5,7 @@
 ![Node 20+](https://img.shields.io/badge/node-%E2%89%A520-3c873a)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-blue)
 ![Tests: 32 passing](https://img.shields.io/badge/tests-32%20passing-brightgreen)
+![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
 
 Self-hosting at home works well until the power goes out, the internet provider has an outage, or you're updating one app. Visitors then get a bare Cloudflare `530` error page and no idea what happened or when it will be back.
 
@@ -34,6 +35,7 @@ HomeSentinel replaces that error page with a status page made for that moment:
 - [Testing](#testing)
 - [Good to know](#good-to-know)
 - [Roadmap](#roadmap)
+- [License](#license)
 
 ---
 
@@ -333,3 +335,7 @@ These are planned and **not built yet**:
 - [ ] Root-cause hints from more signals (DNS, TLS, latency trends)
 - [ ] Uptime history graphs and downloadable incident reports
 - [ ] An editor for sites and announcements in the admin panel, beyond raw JSON
+
+## License
+
+[MIT](LICENSE) © hyperdargo
