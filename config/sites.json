@@ -1,0 +1,83 @@
+{
+  "owner": {
+    "name": "Ankit",
+    "location": "Nepal",
+    "atHome": true,
+    "note": ""
+  },
+  "announcements": [],
+  "sites": [
+    {
+      "slug": "watch",
+      "name": "Watch",
+      "url": "https://watch.ankitgupta.com.np/",
+      "description": "Movies, TV shows and anime in one place.",
+      "movedTo": null,
+      "note": null,
+      "eta": null
+    },
+    {
+      "slug": "adventure",
+      "name": "DTEmpire Adventure",
+      "url": "https://adventure.ankitgupta.com.np/",
+      "description": "A multiplayer card-table RPG you play in the browser.",
+      "movedTo": null,
+      "note": null,
+      "eta": null
+    },
+    {
+      "slug": "gyms",
+      "name": "DTGym",
+      "url": "https://gyms.ankitgupta.com.np/",
+      "description": "Weekly gym plans, an AI coach and your training streaks.",
+      "movedTo": null,
+      "note": null,
+      "eta": null
+    },
+    {
+      "slug": "immich",
+      "name": "Immich",
+      "url": "https://immich.ankitgupta.com.np/photos",
+      "description": "Self-hosted photo and video library.",
+      "movedTo": null,
+      "note": null,
+      "eta": null
+    },
+    {
+      "slug": "switchforge",
+      "name": "SwitchForge",
+      "url": "https://switchforge.ankitgupta.com.np/",
+      "description": "API console by DTEmpire.",
+      "movedTo": null,
+      "note": null,
+      "eta": null
+    },
+    {
+      "slug": "boarddesk",
+      "name": "BoardDesk",
+      "url": "https://boarddesk.ankitgupta.com.np/",
+      "description": "Boards and tasks.",
+      "movedTo": null,
+      "note": null,
+      "eta": null
+    },
+    {
+      "slug": "disasteralert",
+      "name": "Nature Disaster Alert",
+      "url": "https://disasteralert.ankitgupta.com.np/",
+      "description": "Live earthquake, flood and storm alerts, deepest for Nepal.",
+      "movedTo": null,
+      "note": null,
+      "eta": null
+    },
+    {
+      "slug": "alluva",
+      "name": "Alluva",
+      "url": "https://alluva.ankitgupta.com.np/",
+      "description": "Movies, TV shows and anime in one place.",
+      "movedTo": null,
+      "note": null,
+      "eta": null
+    }
+  ]
+}

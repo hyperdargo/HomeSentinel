@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>Status admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body data-tone="wait">
+  <div class="glow" aria-hidden="true"></div>
+  <header class="bar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>ankitgupta.com.np</span><span class="brand-sub">/admin</span></a>
+  </header>
+
+  <main class="admin">
+    <h1 class="admin-title">Status admin</h1>
+
+    <form id="login" class="admin-card" autocomplete="off">
+      <label for="token">Admin token</label>
+      <p class="hint">The ADMIN_TOKEN set on the server. Kept only in this tab.</p>
+      <div class="row">
+        <input id="token" name="token" type="password" required minlength="24" autocomplete="current-password" spellcheck="false">
+        <button class="btn btn-primary" type="submit">Unlock</button>
+      </div>
+    </form>
+
+    <div id="editor" hidden>
+      <section class="admin-card">
+        <h2>Where am I?</h2>
+        <p class="hint">Changes the "when will it be back" estimate on every page.</p>
+        <div class="toggle" role="radiogroup" aria-label="Where am I">
+          <label><input type="radio" name="where" value="home"> At home <span>back in hours</span></label>
+          <label><input type="radio" name="where" value="away"> Away <span>1–2 days</span></label>
+        </div>
+        <label for="owner-note">Note shown on every down page (optional)</label>
+        <textarea id="owner-note" rows="2" maxlength="300" placeholder="e.g. Power cut in Kathmandu, back tonight."></textarea>
+      </section>
+
+      <section class="admin-card">
+        <h2>Full config</h2>
+        <p class="hint">
+          Sites, announcements and "moved" addresses. Per site: <code>movedTo</code> (new https address),
+          <code>note</code> (shown while it's down), <code>eta</code> (e.g. "Back by Friday").
+          Announcements: <code>{"title", "body", "level": "info"|"warn", "date": "2026-12-03", "sites": ["alluva"], "link"}</code>
+          (leave out <code>sites</code> to show it everywhere).
+        </p>
+        <label for="json" class="sr-only">Config JSON</label>
+        <textarea id="json" class="code" rows="24" spellcheck="false"></textarea>
+      </section>
+
+      <div class="admin-actions">
+        <button id="save" class="btn btn-primary" type="button">Save changes</button>
+        <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">Open status page</a>
+      </div>
+    </div>
+
+    <p id="msg" class="admin-msg" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

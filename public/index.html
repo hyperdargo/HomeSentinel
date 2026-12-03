@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0b09">
+  <meta name="description" content="Live status of the sites running on Ankit's home server, and why one might be down.">
+  <title>Server status · ankitgupta.com.np</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/boot.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body data-tone="wait">
+  <a class="skip" href="#main">Skip to status</a>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>ankitgupta.com.np</span><span class="brand-sub">/status</span>
+    </a>
+    <p class="clock"><span class="clock-label">Kathmandu</span> <time id="clock">--:--</time></p>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="led" aria-hidden="true"></span><span id="eyebrow">Checking</span></p>
+        <h1 id="headline" class="headline">Checking the home server…</h1>
+        <p id="lede" class="lede">Asking every site on the home server whether it's answering. This takes a few seconds.</p>
+        <div id="actions" class="actions"></div>
+        <p id="return-note" class="return-note" role="status" hidden></p>
+      </div>
+      <dl id="readout" class="readout" aria-label="Technical details">
+        <div><dt>Site</dt><dd id="ro-site">all</dd></div>
+        <div><dt>Response</dt><dd id="ro-http">…</dd></div>
+        <div><dt>Down for</dt><dd id="ro-since">…</dd></div>
+        <div><dt>Last seen up</dt><dd id="ro-last">…</dd></div>
+        <div><dt>Checked</dt><dd id="ro-checked">…</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel chain-panel reveal" aria-labelledby="chain-title">
+      <header class="panel-head">
+        <p class="kicker">01</p>
+        <h2 id="chain-title">Where the connection stops</h2>
+      </header>
+      <ol id="chain" class="chain"></ol>
+      <p id="chain-caption" class="chain-caption"></p>
+    </section>
+
+    <div class="split">
+      <section class="panel eta-panel reveal" aria-labelledby="eta-title">
+        <header class="panel-head">
+          <p class="kicker">02</p>
+          <h2 id="eta-title">When will it be back?</h2>
+        </header>
+        <p id="eta-big" class="eta-big">…</p>
+        <p id="eta-body" class="eta-body"></p>
+        <p id="eta-note" class="eta-note" hidden></p>
+      </section>
+
+      <section class="panel why-panel reveal" aria-labelledby="why-title">
+        <header class="panel-head">
+          <p class="kicker">03</p>
+          <h2 id="why-title">Why does this happen?</h2>
+        </header>
+        <p>These sites don't live in a data center. They run on one computer in my home in <span data-owner-location>Nepal</span>, connected through my home internet.</p>
+        <p>When the power goes out for a long stretch or the internet provider has an outage, every site goes dark together. When only one site is down and the rest still work, I'm usually updating or fixing that one.</p>
+        <p class="why-aside">This page is the exception. It runs on Oracle Cloud, away from my house, so it stays up and can tell you what's going on.</p>
+      </section>
+    </div>
+
+    <section id="notices" class="panel notices-panel reveal" aria-labelledby="notices-title" hidden>
+      <header class="panel-head">
+        <p class="kicker">!</p>
+        <h2 id="notices-title">Announcements</h2>
+      </header>
+      <ul id="notice-list" class="notice-list"></ul>
+    </section>
+
+    <section class="panel board-panel reveal" aria-labelledby="board-title">
+      <header class="panel-head board-head">
+        <div>
+          <p class="kicker">04</p>
+          <h2 id="board-title">Everything on the home server</h2>
+        </div>
+        <div class="board-tools">
+          <p class="board-meta" aria-live="off">Next check in <span id="countdown">--</span>s</p>
+          <button id="recheck" class="btn btn-ghost" type="button">Check now</button>
+        </div>
+      </header>
+      <ul id="sites" class="sites" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <footer class="warp" aria-labelledby="warp-title">
+    <canvas id="tunnel" class="tunnel" aria-hidden="true"></canvas>
+    <div class="warp-copy">
+      <p id="warp-title" class="warp-title">You can leave this tab open.</p>
+      <p id="warp-sub" class="warp-sub">It checks again every 15 seconds and takes you back as soon as the site answers.</p>
+    </div>
+    <p class="fine">HomeSentinel · hosted on Oracle Cloud · checks run from outside my home every 30 seconds</p>
+  </footer>
+
+  <noscript>
+    <div class="noscript">This page needs JavaScript to check the servers. If a site is down, it's either being worked on or the home server is offline because of a power or internet cut. It usually comes back within a day.</div>
+  </noscript>
+</body>
+</html>

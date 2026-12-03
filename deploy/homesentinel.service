@@ -1,0 +1,31 @@
+# systemd unit for the status page on the Oracle Cloud VM.
+# Install:  sudo cp deploy/homesentinel.service /etc/systemd/system/
+#           sudo systemctl daemon-reload && sudo systemctl enable --now homesentinel
+[Unit]
+Description=homesentinel status page
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=homesentinel
+Group=homesentinel
+WorkingDirectory=/opt/homesentinel
+ExecStart=/usr/bin/node server/index.js
+EnvironmentFile=/etc/homesentinel.env
+Restart=always
+RestartSec=3
+
+# Hardening: the app only needs to write its config and state files.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/homesentinel/config /opt/homesentinel/data
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

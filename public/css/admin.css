@@ -1,0 +1,55 @@
+.admin {
+  max-width: 820px;
+  padding-top: clamp(16px, 4vw, 40px);
+}
+.admin-title {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem);
+  line-height: 1;
+  margin-bottom: 28px;
+}
+.admin-card {
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--line-strong);
+}
+.admin-card h2 { font-family: var(--serif); font-size: 1.9rem; line-height: 1.1; }
+.admin-card label { display: block; font-weight: 500; margin-top: 16px; }
+.admin-card .hint { color: var(--ink-3); font-size: 0.875rem; margin: 6px 0 12px; max-width: 70ch; }
+.admin-card code { font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row input { flex: 1 1 240px; }
+
+input[type="password"], textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: rgba(239, 232, 220, 0.04);
+  color: var(--ink);
+  font: inherit;
+}
+textarea { resize: vertical; line-height: 1.5; }
+textarea.code { font-family: var(--mono); font-size: 0.8125rem; tab-size: 2; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--tone); outline-offset: 1px; }
+
+.toggle { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.toggle label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.toggle label span { margin-left: auto; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
+.toggle label:has(input:checked) { border-color: var(--tone); background: color-mix(in oklab, var(--tone) 8%, transparent); }
+.toggle input { accent-color: var(--warn); width: 18px; height: 18px; }
+
+.admin-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+.admin-msg { margin-top: 20px; font-family: var(--mono); font-size: 0.875rem; white-space: pre-line; color: var(--ink-2); }
+.admin-msg[data-kind="error"] { color: var(--bad); }
+.admin-msg[data-kind="ok"] { color: var(--ok); }
